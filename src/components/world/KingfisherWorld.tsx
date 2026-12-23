@@ -445,25 +445,25 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
 
         {/* 3 Executives clearly seated inside cabin aisle views (ZERO "gerbong hantu"!) */}
         <ArticulatedCharacter
-          position={[-1.18, 0.42, -4.15]}
+          position={[-1.08, 0.42, -4.15]}
           role="vip"
           pose="sipping_tea"
-          scale={0.92}
+          scale={0.9}
           rotationY={0.28}
         />
         <ArticulatedCharacter
-          position={[1.18, 0.42, -4.15]}
+          position={[1.02, 0.42, -4.15]}
           role="boss"
           pose="laughing_lean"
-          scale={0.92}
+          scale={0.9}
           rotationY={-0.28}
           flipX
         />
         <ArticulatedCharacter
-          position={[-1.15, 0.42, -7.95]}
+          position={[-1.05, 0.42, -7.95]}
           role="vip"
           pose="laughing_lean"
-          scale={0.9}
+          scale={0.88}
           rotationY={0.22}
         />
       </group>
@@ -534,9 +534,9 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
 
         {/* Sloped 3D multi-tiered mountain ridge & protruding arched concrete Tunnel 7 portal! */}
         <group position={[0, 0, -6.8]}>
-          {/* Main sloped mountain peaks flanking and towering behind tunnel */}
-          <mesh position={[-7.8, 5.4, -1.2]} rotation={[0, 0.3, 0]} castShadow receiveShadow>
-            <coneGeometry args={[9.4, 12.6, 7]} />
+          {/* Main sloped mountain peaks flanking and towering behind tunnel (wide clear of portal throat!) */}
+          <mesh position={[-10.8, 5.6, -2.0]} rotation={[0, 0.3, 0]} castShadow receiveShadow>
+            <coneGeometry args={[9.4, 13.0, 7]} />
             <meshStandardMaterial
               map={tex.rock.map}
               bumpMap={tex.rock.bumpMap}
@@ -545,8 +545,8 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
               flatShading
             />
           </mesh>
-          <mesh position={[8.2, 6.1, -1.6]} rotation={[0, -0.4, 0]} castShadow receiveShadow>
-            <coneGeometry args={[10.2, 13.8, 7]} />
+          <mesh position={[11.0, 6.2, -2.2]} rotation={[0, -0.4, 0]} castShadow receiveShadow>
+            <coneGeometry args={[10.2, 14.0, 7]} />
             <meshStandardMaterial
               map={tex.rock.map}
               bumpMap={tex.rock.bumpMap}
@@ -555,8 +555,8 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
               flatShading
             />
           </mesh>
-          <mesh position={[0.4, 8.2, -4.6]} rotation={[0, 0.6, 0]} castShadow receiveShadow>
-            <coneGeometry args={[11.8, 17.2, 8]} />
+          <mesh position={[0.4, 9.2, -8.8]} rotation={[0, 0.6, 0]} castShadow receiveShadow>
+            <coneGeometry args={[13.2, 18.8, 8]} />
             <meshStandardMaterial
               map={tex.rock.map}
               bumpMap={tex.rock.bumpMap}
@@ -565,9 +565,9 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
               flatShading
             />
           </mesh>
-          {/* Low terraced rock boulders around tunnel mouth */}
-          <mesh position={[-4.6, 2.2, 2.0]} scale={[2.4, 2.2, 2.2]} castShadow receiveShadow>
-            <dodecahedronGeometry args={[1.2, 0]} />
+          {/* Low terraced rock boulders positioned OUTSIDE tunnel concrete wing walls */}
+          <mesh position={[-6.8, 2.2, 2.4]} scale={[2.1, 2.0, 2.0]} castShadow receiveShadow>
+            <dodecahedronGeometry args={[1.1, 0]} />
             <meshStandardMaterial
               map={tex.rock.map}
               bumpMap={tex.rock.bumpMap}
@@ -576,8 +576,8 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
               flatShading
             />
           </mesh>
-          <mesh position={[4.6, 2.4, 1.8]} scale={[2.6, 2.4, 2.2]} castShadow receiveShadow>
-            <dodecahedronGeometry args={[1.2, 0]} />
+          <mesh position={[6.8, 2.4, 2.2]} scale={[2.2, 2.1, 2.0]} castShadow receiveShadow>
+            <dodecahedronGeometry args={[1.1, 0]} />
             <meshStandardMaterial
               map={tex.rock.map}
               bumpMap={tex.rock.bumpMap}
@@ -640,9 +640,9 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
               roughness={0.85}
             />
           </mesh>
-          {/* Dark interior tunnel cavity */}
-          <mesh position={[0, 2.25, 3.65]}>
-            <boxGeometry args={[5.4, 4.5, 2.2]} />
+          {/* Dark interior tunnel cavity (clean unobstructed hollow portal throat!) */}
+          <mesh position={[0, 2.25, 3.85]}>
+            <boxGeometry args={[5.45, 4.5, 1.9]} />
             <meshBasicMaterial color="#090e14" />
           </mesh>
           {/* Curved inner tunnel lip */}

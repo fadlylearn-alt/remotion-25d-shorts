@@ -47,8 +47,8 @@ export function createKingfisherBlueprintTexture(): THREE.CanvasTexture {
     ctx.stroke();
   }
   ctx.fillStyle = "#ff7884";
-  ctx.font = "900 28px Arial, sans-serif";
-  ctx.fillText("FLAT NOSE = TUNNEL BOOM!", 520, 178);
+  ctx.font = "900 24px Arial, sans-serif";
+  ctx.fillText("FLAT = TUNNEL BOOM!", 560, 178);
 
   // Bottom: Kingfisher Diving Bird -> 15m Needle Beak -> Silent Flow!
   ctx.fillStyle = "#48d1e8";

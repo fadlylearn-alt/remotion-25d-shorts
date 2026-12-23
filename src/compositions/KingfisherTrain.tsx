@@ -113,7 +113,7 @@ function getKFCameraState(frame: number): KFCameraState {
       easing: Easing.out(Easing.cubic),
     });
     return {
-      pos: [72 + interpolate(t, [0, 1], [0.35, -0.2]), 2.15, interpolate(t, [0, 1], [4.8, 1.4])],
+      pos: [72 + interpolate(t, [0, 1], [0.25, -0.15]), 2.15, interpolate(t, [0, 1], [5.8, 2.2])],
       look: [72, 1.75, -9.5],
       fov: 50,
       zoneX: 72,
