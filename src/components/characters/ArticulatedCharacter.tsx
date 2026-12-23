@@ -24,6 +24,8 @@ export interface ArticulatedCharacterProps {
   scale?: number;
   rotationY?: number;
   flipX?: boolean;
+  /** Optional custom newspaper HTMLCanvasElement when role === "newsboy" */
+  customPaperCanvas?: HTMLCanvasElement;
 }
 
 const TEX_W = 560;
@@ -618,6 +620,7 @@ export const ArticulatedCharacter: React.FC<ArticulatedCharacterProps> = ({
   scale = 1,
   rotationY = 0,
   flipX = false,
+  customPaperCanvas,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -631,11 +634,12 @@ export const ArticulatedCharacter: React.FC<ArticulatedCharacterProps> = ({
 
   const paperCanvas = useMemo(() => {
     if (role !== "newsboy") return undefined;
+    if (customPaperCanvas) return customPaperCanvas;
     const tex = createSkywardPostTexture();
     const img = tex.image as HTMLCanvasElement;
     tex.dispose();
     return img;
-  }, [role]);
+  }, [role, customPaperCanvas]);
 
   const { texture, depthMaterial } = useMemo(() => {
     const tex = drawArticulatedTexture(role, pose, purpleRage, stepVariant, flipX, paperCanvas);
