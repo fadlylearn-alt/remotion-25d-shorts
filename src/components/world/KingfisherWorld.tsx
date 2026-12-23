@@ -125,8 +125,8 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
     extrapolateRight: "clamp",
   });
 
-  // Tunnel 7 flat-nose train slamming into mountain portal + shockwave rings!
-  const flatTrainZ = interpolate(frame, [B.flatSlam, B.beakSlice], [18, -3.5], {
+  // Tunnel 7 flat-nose train ALREADY inside diagonal frame immediately when shot starts (zero dead time!)
+  const flatTrainZ = interpolate(frame, [B.flatSlam, B.beakSlice], [7.8, -4.2], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -258,24 +258,24 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
           bodyTexture={tex.liveryBlue}
         />
 
-        {/* Yellow tubular steel scaffold giving Engineer 100% solid footing! */}
-        <TrainWorkshopScaffold position={[-2.1, 0, 3.2]} />
+        {/* Yellow tubular steel scaffold positioned beside nose cone for solid footing */}
+        <TrainWorkshopScaffold position={[-2.15, 0, 2.85]} />
 
-        {/* Engineer actively grinding nose contact point (ONLY during Hook!) */}
+        {/* Engineer actively grinding side/front of nose (ONLY during Hook!) */}
         {frame < B.blueprintStart && (
           <ArticulatedCharacter
-            position={[-2.0, 0.92, 3.25]}
+            position={[-2.0, 0.92, 2.85]}
             role="engineer"
             pose="working_tool"
             scale={0.95}
-            rotationY={0.72}
+            rotationY={0.42}
           />
         )}
 
-        {/* 3D sparks emitted EXACTLY at grinder-to-nose contact point — UNMOUNTED after Hook! */}
+        {/* 3D sparks emitted EXACTLY at the Engineer's grinder disc contact point on nose! */}
         {frame < B.raceStart + 10 && (
           <KingfisherSparkBurst
-            position={[-0.75, 1.38, 3.2 + workshopBeakMorph * 1.4]}
+            position={[-1.24, 1.56, 2.55]}
           />
         )}
 
@@ -377,13 +377,51 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
         </mesh>
         <pointLight position={[0, 4.4, -1]} intensity={3.0} distance={14} color="#ffe9b5" />
 
+        {/* CLOSED rear cabin bulkhead wall + recessed metallic sliding connecting door (NO sky hole!) */}
+        <group position={[0, 2.8, -16.2]}>
+          <mesh receiveShadow>
+            <boxGeometry args={[7.4, 5.8, 0.45]} />
+            <meshStandardMaterial
+              map={tex.wood.map}
+              bumpMap={tex.wood.bumpMap}
+              bumpScale={0.06}
+              roughness={0.76}
+            />
+          </mesh>
+          {/* Brass door frame */}
+          <mesh position={[0, -0.35, 0.25]}>
+            <boxGeometry args={[2.35, 4.35, 0.14]} />
+            <meshStandardMaterial color="#c99c3c" metalness={0.62} roughness={0.34} />
+          </mesh>
+          {/* Metallic sliding connecting door */}
+          <mesh position={[0, -0.35, 0.31]}>
+            <boxGeometry args={[2.0, 4.05, 0.1]} />
+            <meshStandardMaterial color="#425061" metalness={0.55} roughness={0.38} />
+          </mesh>
+          {/* Door porthole glass window showing warm next-car glow */}
+          <mesh position={[0, 0.55, 0.38]}>
+            <circleGeometry args={[0.42, 18]} />
+            <meshBasicMaterial color="#ffe5a3" />
+          </mesh>
+          <mesh position={[0, 0.55, 0.37]}>
+            <ringGeometry args={[0.42, 0.52, 18]} />
+            <meshStandardMaterial color="#c99c3c" metalness={0.7} roughness={0.3} />
+          </mesh>
+        </group>
+
+        {/* Repeating aisle runner carpet strip down center */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -6]}>
+          <planeGeometry args={[1.65, 25]} />
+          <meshStandardMaterial color="#8f242c" roughness={0.92} />
+        </mesh>
+
         {/* Repeating pairs of plush cobalt train seats receding into distance! */}
-        {[-12, -8.5, -5, -1.5, 2].map((sz) => (
+        {[-12, -8.2, -4.4, -0.6, 3.0].map((sz) => (
           <group key={sz} position={[0, 0, sz]}>
-            {[-2.05, 2.05].map((sx) => (
+            {[-1.78, 1.78].map((sx) => (
               <group key={sx} position={[sx, 0, 0]}>
                 <mesh position={[0, 0.52, 0]} castShadow receiveShadow>
-                  <boxGeometry args={[1.65, 0.45, 0.9]} />
+                  <boxGeometry args={[1.55, 0.45, 0.92]} />
                   <meshStandardMaterial
                     map={tex.seat.map}
                     bumpMap={tex.seat.bumpMap}
@@ -392,7 +430,7 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
                   />
                 </mesh>
                 <mesh position={[0, 1.25, -0.35]} castShadow>
-                  <boxGeometry args={[1.65, 1.2, 0.28]} />
+                  <boxGeometry args={[1.55, 1.2, 0.28]} />
                   <meshStandardMaterial
                     map={tex.seat.map}
                     bumpMap={tex.seat.bumpMap}
@@ -405,21 +443,28 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
           </group>
         ))}
 
-        {/* Executives seated physically inside cabin seats holding teacups & laughing! */}
+        {/* 3 Executives clearly seated inside cabin aisle views (ZERO "gerbong hantu"!) */}
         <ArticulatedCharacter
-          position={[-1.95, 0.4, -1.2]}
+          position={[-1.18, 0.42, -4.15]}
           role="vip"
           pose="sipping_tea"
-          scale={0.88}
+          scale={0.92}
           rotationY={0.28}
         />
         <ArticulatedCharacter
-          position={[1.95, 0.4, -1.2]}
+          position={[1.18, 0.42, -4.15]}
           role="boss"
           pose="laughing_lean"
-          scale={0.88}
+          scale={0.92}
           rotationY={-0.28}
           flipX
+        />
+        <ArticulatedCharacter
+          position={[-1.15, 0.42, -7.95]}
+          role="vip"
+          pose="laughing_lean"
+          scale={0.9}
+          rotationY={0.22}
         />
       </group>
 
@@ -487,49 +532,123 @@ export const KingfisherWorld: React.FC<KingfisherWorldProps> = ({
 
         {renderTrackBed(0)}
 
-        {/* Stratified mossy mountain cliff & stone-arch Tunnel 7 portal */}
-        <group position={[0, 0, -6.5]}>
-          <mesh position={[-6.8, 5.2, 0]} castShadow receiveShadow>
-            <boxGeometry args={[9.2, 10.6, 8.2]} />
+        {/* Sloped 3D multi-tiered mountain ridge & protruding arched concrete Tunnel 7 portal! */}
+        <group position={[0, 0, -6.8]}>
+          {/* Main sloped mountain peaks flanking and towering behind tunnel */}
+          <mesh position={[-7.8, 5.4, -1.2]} rotation={[0, 0.3, 0]} castShadow receiveShadow>
+            <coneGeometry args={[9.4, 12.6, 7]} />
             <meshStandardMaterial
               map={tex.rock.map}
               bumpMap={tex.rock.bumpMap}
               bumpScale={0.14}
               roughness={0.92}
+              flatShading
             />
           </mesh>
-          <mesh position={[6.8, 5.2, 0]} castShadow receiveShadow>
-            <boxGeometry args={[9.2, 10.6, 8.2]} />
+          <mesh position={[8.2, 6.1, -1.6]} rotation={[0, -0.4, 0]} castShadow receiveShadow>
+            <coneGeometry args={[10.2, 13.8, 7]} />
             <meshStandardMaterial
               map={tex.rock.map}
               bumpMap={tex.rock.bumpMap}
               bumpScale={0.14}
               roughness={0.92}
+              flatShading
             />
           </mesh>
-          <mesh position={[0, 7.6, 0]} castShadow receiveShadow>
-            <boxGeometry args={[8.4, 5.8, 8.2]} />
+          <mesh position={[0.4, 8.2, -4.6]} rotation={[0, 0.6, 0]} castShadow receiveShadow>
+            <coneGeometry args={[11.8, 17.2, 8]} />
             <meshStandardMaterial
               map={tex.rock.map}
               bumpMap={tex.rock.bumpMap}
               bumpScale={0.14}
               roughness={0.92}
+              flatShading
             />
           </mesh>
-          {/* Dark interior tunnel cavity */}
-          <mesh position={[0, 2.35, 3.6]}>
-            <boxGeometry args={[4.8, 4.7, 1.4]} />
-            <meshBasicMaterial color="#0b1118" />
+          {/* Low terraced rock boulders around tunnel mouth */}
+          <mesh position={[-4.6, 2.2, 2.0]} scale={[2.4, 2.2, 2.2]} castShadow receiveShadow>
+            <dodecahedronGeometry args={[1.2, 0]} />
+            <meshStandardMaterial
+              map={tex.rock.map}
+              bumpMap={tex.rock.bumpMap}
+              bumpScale={0.12}
+              roughness={0.94}
+              flatShading
+            />
           </mesh>
-          {/* Concrete tunnel portal ring */}
-          <mesh position={[0, 4.85, 4.2]}>
-            <boxGeometry args={[6.2, 0.85, 0.9]} />
+          <mesh position={[4.6, 2.4, 1.8]} scale={[2.6, 2.4, 2.2]} castShadow receiveShadow>
+            <dodecahedronGeometry args={[1.2, 0]} />
+            <meshStandardMaterial
+              map={tex.rock.map}
+              bumpMap={tex.rock.bumpMap}
+              bumpScale={0.12}
+              roughness={0.94}
+              flatShading
+            />
+          </mesh>
+
+          {/* Stylized pine/cedar trees dotting the mountain slopes */}
+          {[
+            [-5.8, 5.1, 0.6, 1.0],
+            [-8.4, 6.2, -0.4, 1.2],
+            [5.6, 5.4, 0.5, 1.1],
+            [7.9, 6.8, -0.6, 1.25],
+            [-2.4, 6.8, -1.2, 0.95],
+            [2.6, 7.1, -1.4, 1.0],
+          ].map(([tx, ty, tz, ts], ti) => (
+            <group key={ti} position={[tx, ty, tz]} scale={[ts, ts, ts]}>
+              <mesh position={[0, 0.45, 0]}>
+                <cylinderGeometry args={[0.14, 0.18, 0.9, 6]} />
+                <meshStandardMaterial color="#4a3121" roughness={0.95} />
+              </mesh>
+              <mesh position={[0, 1.35, 0]} castShadow>
+                <coneGeometry args={[0.78, 1.85, 6]} />
+                <meshStandardMaterial color={ti % 2 === 0 ? "#2f6b3e" : "#255734"} roughness={0.9} flatShading />
+              </mesh>
+              <mesh position={[0, 2.25, 0]} castShadow>
+                <coneGeometry args={[0.56, 1.4, 6]} />
+                <meshStandardMaterial color="#3c804c" roughness={0.9} flatShading />
+              </mesh>
+            </group>
+          ))}
+
+          {/* Protruding 3D concrete arched tunnel portal & angled wing walls */}
+          <mesh position={[-3.35, 2.45, 4.1]} castShadow receiveShadow>
+            <boxGeometry args={[1.3, 5.1, 2.2]} />
             <meshStandardMaterial
               map={tex.concrete.map}
               bumpMap={tex.concrete.bumpMap}
               bumpScale={0.08}
               roughness={0.85}
             />
+          </mesh>
+          <mesh position={[3.35, 2.45, 4.1]} castShadow receiveShadow>
+            <boxGeometry args={[1.3, 5.1, 2.2]} />
+            <meshStandardMaterial
+              map={tex.concrete.map}
+              bumpMap={tex.concrete.bumpMap}
+              bumpScale={0.08}
+              roughness={0.85}
+            />
+          </mesh>
+          <mesh position={[0, 5.05, 4.25]} castShadow receiveShadow>
+            <boxGeometry args={[8.1, 1.25, 2.4]} />
+            <meshStandardMaterial
+              map={tex.concrete.map}
+              bumpMap={tex.concrete.bumpMap}
+              bumpScale={0.08}
+              roughness={0.85}
+            />
+          </mesh>
+          {/* Dark interior tunnel cavity */}
+          <mesh position={[0, 2.25, 3.65]}>
+            <boxGeometry args={[5.4, 4.5, 2.2]} />
+            <meshBasicMaterial color="#090e14" />
+          </mesh>
+          {/* Curved inner tunnel lip */}
+          <mesh position={[0, 2.45, 4.75]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.72]}>
+            <cylinderGeometry args={[2.75, 2.75, 0.9, 18, 1, true, Math.PI / 2, Math.PI]} />
+            <meshStandardMaterial color="#8c9196" side={THREE.DoubleSide} roughness={0.85} />
           </mesh>
         </group>
 

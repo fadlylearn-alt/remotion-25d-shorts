@@ -105,7 +105,7 @@ function getKFCameraState(frame: number): KFCameraState {
     };
   }
 
-  // 5. Rival Launch + Cabin Toast (rivalLaunch -> newspaper): Deep vanishing-point aisle dolly!
+  // 5. Rival Launch + Cabin Toast (rivalLaunch -> newspaper): Deep vanishing-point aisle dolly showing all 3 executives!
   if (frame < B.newspaper) {
     const t = interpolate(frame, [B.rivalLaunch, B.newspaper], [0, 1], {
       extrapolateLeft: "clamp",
@@ -113,9 +113,9 @@ function getKFCameraState(frame: number): KFCameraState {
       easing: Easing.out(Easing.cubic),
     });
     return {
-      pos: [72 + interpolate(t, [0, 1], [0.45, -0.15]), 2.15, interpolate(t, [0, 1], [6.4, 2.8])],
-      look: [72, 1.55, -8.5],
-      fov: 48,
+      pos: [72 + interpolate(t, [0, 1], [0.35, -0.2]), 2.15, interpolate(t, [0, 1], [4.8, 1.4])],
+      look: [72, 1.75, -9.5],
+      fov: 50,
       zoneX: 72,
       zoneY: 0,
     };

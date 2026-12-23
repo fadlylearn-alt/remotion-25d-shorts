@@ -11,19 +11,19 @@ export interface KingfisherCue {
 }
 
 export const KF_BEATS = {
-  "totalFrames": 1046,
-  "durationSeconds": 34.867,
+  "totalFrames": 1043,
+  "durationSeconds": 34.767,
   "raceStart": 65,
   "blueprintStart": 157,
   "bossExplode": 301,
   "bossShout": 329,
-  "rivalLaunch": 440,
-  "cabinToast": 512,
-  "newspaper": 570,
-  "tunnelSeven": 633,
-  "flatSlam": 731,
-  "boomHit": 821,
-  "beakSlice": 876
+  "rivalLaunch": 436,
+  "cabinToast": 509,
+  "newspaper": 567,
+  "tunnelSeven": 630,
+  "flatSlam": 728,
+  "boomHit": 818,
+  "beakSlice": 873
 } as const;
 
 export const KF_CUES: ReadonlyArray<KingfisherCue> = [
@@ -335,7 +335,7 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
   },
   {
     "startFrame": 343,
-    "endFrame": 356,
+    "endFrame": 355,
     "speaker": "boss",
     "words": [
       {
@@ -349,8 +349,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 356,
-    "endFrame": 362,
+    "startFrame": 355,
+    "endFrame": 361,
     "speaker": "boss",
     "words": [
       {
@@ -364,8 +364,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 362,
-    "endFrame": 401,
+    "startFrame": 361,
+    "endFrame": 398,
     "speaker": "boss",
     "words": [
       {
@@ -379,8 +379,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 401,
-    "endFrame": 410,
+    "startFrame": 398,
+    "endFrame": 408,
     "speaker": "boss",
     "words": [
       {
@@ -394,8 +394,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 410,
-    "endFrame": 440,
+    "startFrame": 408,
+    "endFrame": 436,
     "speaker": "boss",
     "words": [
       {
@@ -413,8 +413,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 440,
-    "endFrame": 448,
+    "startFrame": 436,
+    "endFrame": 445,
     "speaker": "narrator",
     "words": [
       {
@@ -428,8 +428,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 448,
-    "endFrame": 466,
+    "startFrame": 445,
+    "endFrame": 462,
     "speaker": "narrator",
     "words": [
       {
@@ -443,8 +443,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 466,
-    "endFrame": 477,
+    "startFrame": 462,
+    "endFrame": 473,
     "speaker": "narrator",
     "words": [
       {
@@ -458,8 +458,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 477,
-    "endFrame": 490,
+    "startFrame": 473,
+    "endFrame": 487,
     "speaker": "narrator",
     "words": [
       {
@@ -469,8 +469,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 490,
-    "endFrame": 512,
+    "startFrame": 487,
+    "endFrame": 509,
     "speaker": "narrator",
     "words": [
       {
@@ -480,8 +480,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 512,
-    "endFrame": 530,
+    "startFrame": 509,
+    "endFrame": 527,
     "speaker": "narrator",
     "words": [
       {
@@ -491,8 +491,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 530,
-    "endFrame": 542,
+    "startFrame": 527,
+    "endFrame": 539,
     "speaker": "narrator",
     "words": [
       {
@@ -502,8 +502,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 542,
-    "endFrame": 565,
+    "startFrame": 539,
+    "endFrame": 562,
     "speaker": "narrator",
     "words": [
       {
@@ -513,8 +513,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 565,
-    "endFrame": 570,
+    "startFrame": 562,
+    "endFrame": 567,
     "speaker": "narrator",
     "words": [
       {
@@ -524,8 +524,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 570,
-    "endFrame": 587,
+    "startFrame": 567,
+    "endFrame": 584,
     "speaker": "narrator",
     "words": [
       {
@@ -535,8 +535,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 587,
-    "endFrame": 599,
+    "startFrame": 584,
+    "endFrame": 595,
     "speaker": "narrator",
     "words": [
       {
@@ -550,8 +550,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 599,
-    "endFrame": 616,
+    "startFrame": 595,
+    "endFrame": 612,
     "speaker": "narrator",
     "words": [
       {
@@ -565,8 +565,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 616,
-    "endFrame": 633,
+    "startFrame": 612,
+    "endFrame": 630,
     "speaker": "narrator",
     "words": [
       {
@@ -576,8 +576,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 633,
-    "endFrame": 647,
+    "startFrame": 630,
+    "endFrame": 644,
     "speaker": "narrator",
     "words": [
       {
@@ -591,8 +591,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 647,
-    "endFrame": 673,
+    "startFrame": 644,
+    "endFrame": 670,
     "speaker": "narrator",
     "words": [
       {
@@ -606,8 +606,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 673,
-    "endFrame": 683,
+    "startFrame": 670,
+    "endFrame": 680,
     "speaker": "narrator",
     "words": [
       {
@@ -621,8 +621,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 683,
-    "endFrame": 694,
+    "startFrame": 680,
+    "endFrame": 690,
     "speaker": "narrator",
     "words": [
       {
@@ -632,8 +632,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 694,
-    "endFrame": 715,
+    "startFrame": 690,
+    "endFrame": 712,
     "speaker": "narrator",
     "words": [
       {
@@ -647,8 +647,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 715,
-    "endFrame": 731,
+    "startFrame": 712,
+    "endFrame": 728,
     "speaker": "narrator",
     "words": [
       {
@@ -658,8 +658,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 731,
-    "endFrame": 744,
+    "startFrame": 728,
+    "endFrame": 741,
     "speaker": "narrator",
     "words": [
       {
@@ -673,8 +673,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 744,
-    "endFrame": 761,
+    "startFrame": 741,
+    "endFrame": 757,
     "speaker": "narrator",
     "words": [
       {
@@ -688,8 +688,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 761,
-    "endFrame": 768,
+    "startFrame": 757,
+    "endFrame": 764,
     "speaker": "narrator",
     "words": [
       {
@@ -703,8 +703,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 768,
-    "endFrame": 794,
+    "startFrame": 764,
+    "endFrame": 790,
     "speaker": "narrator",
     "words": [
       {
@@ -722,8 +722,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 794,
-    "endFrame": 811,
+    "startFrame": 790,
+    "endFrame": 807,
     "speaker": "narrator",
     "words": [
       {
@@ -737,8 +737,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 811,
-    "endFrame": 828,
+    "startFrame": 807,
+    "endFrame": 824,
     "speaker": "narrator",
     "words": [
       {
@@ -752,8 +752,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 828,
-    "endFrame": 842,
+    "startFrame": 824,
+    "endFrame": 838,
     "speaker": "narrator",
     "words": [
       {
@@ -767,8 +767,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 842,
-    "endFrame": 876,
+    "startFrame": 838,
+    "endFrame": 873,
     "speaker": "narrator",
     "words": [
       {
@@ -782,8 +782,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 876,
-    "endFrame": 893,
+    "startFrame": 873,
+    "endFrame": 890,
     "speaker": "narrator",
     "words": [
       {
@@ -797,8 +797,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 893,
-    "endFrame": 915,
+    "startFrame": 890,
+    "endFrame": 911,
     "speaker": "narrator",
     "words": [
       {
@@ -812,8 +812,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 915,
-    "endFrame": 927,
+    "startFrame": 911,
+    "endFrame": 924,
     "speaker": "narrator",
     "words": [
       {
@@ -823,8 +823,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 927,
-    "endFrame": 946,
+    "startFrame": 924,
+    "endFrame": 942,
     "speaker": "narrator",
     "words": [
       {
@@ -834,8 +834,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 946,
-    "endFrame": 970,
+    "startFrame": 942,
+    "endFrame": 967,
     "speaker": "narrator",
     "words": [
       {
@@ -845,8 +845,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 970,
-    "endFrame": 982,
+    "startFrame": 967,
+    "endFrame": 978,
     "speaker": "narrator",
     "words": [
       {
@@ -860,8 +860,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 982,
-    "endFrame": 996,
+    "startFrame": 978,
+    "endFrame": 993,
     "speaker": "narrator",
     "words": [
       {
@@ -871,8 +871,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 996,
-    "endFrame": 1012,
+    "startFrame": 993,
+    "endFrame": 1009,
     "speaker": "narrator",
     "words": [
       {
@@ -886,8 +886,8 @@ export const KF_CUES: ReadonlyArray<KingfisherCue> = [
     ]
   },
   {
-    "startFrame": 1012,
-    "endFrame": 1046,
+    "startFrame": 1009,
+    "endFrame": 1043,
     "speaker": "narrator",
     "words": [
       {

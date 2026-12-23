@@ -1,0 +1,72 @@
+name: Visual Keyframe QA (Remotion)
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition_id:
+        description: "Remotion composition ID to inspect"
+        required: true
+        default: "KingfisherTrain"
+        type: string
+      frames:
+        description: "Comma-separated frame numbers to render as PNG stills"
+        required: true
+        default: "15,75,210,360,495,585,740,825,960"
+        type: string
+
+jobs:
+  qa-stills:
+    name: Render QA Keyframes (${{ inputs.composition_id }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install headless Chromium system dependencies (Ubuntu)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+          sudo apt-get install -y --no-install-recommends \
+            libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libgtk-3-0t64 || true
+          sudo apt-get install -y --no-install-recommends \
+            libnspr4 libnss3 libgbm1 libdrm2 libxkbcommon0 libxcomposite1 \
+            libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 \
+            libxshmfence1 fonts-liberation || true
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render keyframe PNG stills via CPU software WebGL (swangle)
+        run: |
+          mkdir -p qa-out
+          IFS=',' read -ra FRAME_LIST <<< "${{ inputs.frames }}"
+          for F in "${FRAME_LIST[@]}"; do
+            FRAME_TRIM="$(echo "$F" | tr -d '[:space:]')"
+            echo "Rendering QA still frame=$FRAME_TRIM ..."
+            npx remotion still \
+              "${{ inputs.composition_id }}" \
+              "qa-out/frame-${FRAME_TRIM}.png" \
+              --frame="$FRAME_TRIM" \
+              --gl=swangle
+          done
+          ls -lh qa-out/
+
+      - name: Upload QA keyframe PNGs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-keyframes-${{ inputs.composition_id }}
+          path: qa-out/
+          if-no-files-found: error
+          retention-days: 1

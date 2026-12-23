@@ -12,7 +12,9 @@ build/
 *.mkv
 *.avi
 
-# Temporary frames & logs
+# Temporary frames, Visual QA downloads & logs
+.tmp-qa/
+qa-out/
 tmp/
 temp/
 *.tmp

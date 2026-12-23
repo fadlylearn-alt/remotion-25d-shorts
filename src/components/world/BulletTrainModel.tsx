@@ -98,9 +98,17 @@ export const BulletTrainModel: React.FC<BulletTrainModelProps> = ({
         />
       </mesh>
 
-      {/* Curved aerodynamic roof crown */}
-      <mesh position={[0, 2.48, -2.5]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-        <cylinderGeometry args={[1.18, 1.18, 7.2, 14, 1, false, 0, Math.PI]} />
+      {/* Curved aerodynamic roof crown flush along full train body length (zero sideways fin!)
+          Under Rx(+90°): local +Y -> world +Z (length), local -Z -> world +Y (up).
+          theta ∈ [π/2, 3π/2] keeps cos(theta) <= 0 => upper arch dome only! */}
+      <mesh
+        position={[0, 2.48, -2.5]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={[1.0, 1.0, 0.46]}
+        castShadow
+        receiveShadow
+      >
+        <cylinderGeometry args={[1.175, 1.175, 7.2, 16, 1, false, Math.PI / 2, Math.PI]} />
         <meshStandardMaterial color="#e8edf2" roughness={0.32} metalness={0.42} />
       </mesh>
 
