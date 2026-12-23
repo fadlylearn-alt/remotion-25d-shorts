@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Remotion build, cache & render outputs (FINAL OUTPUT ONLY — never commit renders)
+out/
+dist/
+build/
+.remotion/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+
+# Temporary frames & logs
+tmp/
+temp/
+*.tmp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# TypeScript incremental cache
+*.tsbuildinfo

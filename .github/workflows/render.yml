@@ -1,0 +1,144 @@
+name: Render 2.5D Video (Remotion)
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition_id:
+        description: "Remotion composition ID to render (BackwardsDam or Test25D)"
+        required: true
+        default: "BackwardsDam"
+        type: string
+      output_filename:
+        description: "Final MP4 output filename (saved under out/)"
+        required: true
+        default: "backwards-dam-final.mp4"
+        type: string
+      total_frames:
+        description: "Total frames (1023 for BackwardsDam, 150 for Test25D)"
+        required: true
+        default: "1023"
+        type: string
+      audio_path:
+        description: "Optional single audio track to mux seamlessly (leave empty for silent comps)"
+        required: false
+        default: "public/assets/audio/backwards-dam-mix.mp3"
+        type: string
+
+jobs:
+  # Split render into 4 parallel CPU runners so 34s+ episodes finish quickly.
+  render-chunks:
+    name: Render chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: [0, 1, 2, 3]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install headless Chromium system dependencies (Ubuntu)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+          sudo apt-get install -y --no-install-recommends \
+            libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libgtk-3-0t64 || true
+          sudo apt-get install -y --no-install-recommends \
+            libnspr4 libnss3 libgbm1 libdrm2 libxkbcommon0 libxcomposite1 \
+            libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 \
+            libxshmfence1 fonts-liberation || true
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Compute frame range for chunk
+        id: range
+        run: |
+          TOTAL=${{ inputs.total_frames }}
+          CHUNK=${{ matrix.chunk }}
+          PER=$(( (TOTAL + 3) / 4 ))
+          START=$(( CHUNK * PER ))
+          END=$(( START + PER - 1 ))
+          if [ "$END" -ge "$TOTAL" ]; then END=$(( TOTAL - 1 )); fi
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          echo "Rendering frames $START-$END of $TOTAL"
+
+      - name: Render chunk MP4 via CPU software WebGL (swangle)
+        run: |
+          mkdir -p out
+          npx remotion render \
+            "${{ inputs.composition_id }}" \
+            "out/chunk-${{ matrix.chunk }}.mp4" \
+            --frames=${{ steps.range.outputs.start }}-${{ steps.range.outputs.end }} \
+            --muted \
+            --gl=swangle \
+            --concurrency=2 \
+            --codec=h264 \
+            --pixel-format=yuv420p
+
+      - name: Upload temporary chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          if-no-files-found: error
+          retention-days: 1
+
+  # Merge all 4 chunks cleanly without re-encoding -> upload ONLY 1 final MP4!
+  concat-final:
+    name: Assemble final MP4
+    needs: render-chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository (for audio track)
+        uses: actions/checkout@v4
+
+      - name: Download temporary chunks
+        uses: actions/download-artifact@v4
+        with:
+          path: chunks
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Concatenate video chunks and mux seamless audio into 1 final MP4
+        run: |
+          mkdir -p out
+          printf "file '%s'\n" \
+            "$PWD/chunks/chunk-0/chunk-0.mp4" \
+            "$PWD/chunks/chunk-1/chunk-1.mp4" \
+            "$PWD/chunks/chunk-2/chunk-2.mp4" \
+            "$PWD/chunks/chunk-3/chunk-3.mp4" > chunks.txt
+          AUDIO="${{ inputs.audio_path }}"
+          if [ -n "$AUDIO" ] && [ -f "$AUDIO" ]; then
+            ffmpeg -y -f concat -safe 0 -i chunks.txt -i "$AUDIO" \
+              -c:v copy -c:a aac -b:a 128k -shortest \
+              "out/${{ inputs.output_filename }}"
+          else
+            ffmpeg -y -f concat -safe 0 -i chunks.txt -c copy \
+              "out/${{ inputs.output_filename }}"
+          fi
+          ls -lh "out/${{ inputs.output_filename }}"
+
+      - name: Upload final MP4 artifact only
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video-${{ inputs.composition_id }}
+          path: out/${{ inputs.output_filename }}
+          if-no-files-found: error
+          retention-days: 7
