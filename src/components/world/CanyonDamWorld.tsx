@@ -42,35 +42,35 @@ const CanyonCliffs: React.FC<{ offsetX: number; mirror?: boolean }> = ({
 }) => {
   const sideSign = mirror ? -1 : 1;
   return (
-    <group position={[offsetX, 0, 0]}>
-      {/* Left stratified canyon cliff */}
-      <group position={[-6.4 * sideSign, 0, -0.5]}>
+    <group position={[offsetX, 0, -2.8]}>
+      {/* Left stratified canyon cliff (kept clear of foreground camera z > +2.2) */}
+      <group position={[-8.6 * sideSign, 0, 0]}>
         <mesh position={[-1.4, 2.2, 0]} castShadow receiveShadow>
-          <boxGeometry args={[6.8, 4.4, 16]} />
+          <boxGeometry args={[6.8, 4.4, 10]} />
           <meshStandardMaterial color="#a84928" roughness={0.94} flatShading />
         </mesh>
-        <mesh position={[-2.0, 5.4, -0.5]} castShadow receiveShadow>
-          <boxGeometry args={[7.4, 2.4, 16]} />
+        <mesh position={[-2.0, 5.4, -0.4]} castShadow receiveShadow>
+          <boxGeometry args={[7.4, 2.4, 10]} />
           <meshStandardMaterial color="#d4723d" roughness={0.94} flatShading />
         </mesh>
-        <mesh position={[-2.6, 8.2, -1.0]} receiveShadow>
-          <boxGeometry args={[8.0, 3.4, 16]} />
+        <mesh position={[-2.6, 8.2, -0.8]} receiveShadow>
+          <boxGeometry args={[8.0, 3.4, 10]} />
           <meshStandardMaterial color="#8d3920" roughness={0.95} flatShading />
         </mesh>
       </group>
 
       {/* Right stratified canyon cliff */}
-      <group position={[6.4 * sideSign, 0, -0.5]}>
+      <group position={[8.6 * sideSign, 0, 0]}>
         <mesh position={[1.4, 2.3, 0]} castShadow receiveShadow>
-          <boxGeometry args={[6.8, 4.6, 16]} />
+          <boxGeometry args={[6.8, 4.6, 10]} />
           <meshStandardMaterial color="#9c4225" roughness={0.94} flatShading />
         </mesh>
-        <mesh position={[2.0, 5.6, -0.5]} castShadow receiveShadow>
-          <boxGeometry args={[7.4, 2.4, 16]} />
+        <mesh position={[2.0, 5.6, -0.4]} castShadow receiveShadow>
+          <boxGeometry args={[7.4, 2.4, 10]} />
           <meshStandardMaterial color="#df8148" roughness={0.94} flatShading />
         </mesh>
-        <mesh position={[2.6, 8.5, -1.0]} receiveShadow>
-          <boxGeometry args={[8.0, 3.6, 16]} />
+        <mesh position={[2.6, 8.5, -0.8]} receiveShadow>
+          <boxGeometry args={[8.0, 3.6, 10]} />
           <meshStandardMaterial color="#82341d" roughness={0.95} flatShading />
         </mesh>
       </group>
@@ -380,12 +380,14 @@ export const CanyonDamWorld: React.FC<CanyonDamWorldProps> = ({
           <meshStandardMaterial color="#9c6c43" roughness={0.92} />
         </mesh>
 
-        {/* Grand competition banner */}
-        <BannerSign
-          position={[0, 6.2, 2.2]}
-          line1="FIRST DAM IN"
-          line2="GETS IT ALL!"
-        />
+        {/* Grand competition banner (scaled to fit 9:16 vertical frame with margin) */}
+        <group scale={[0.78, 0.78, 0.78]} position={[0, 7.1, 1.4]}>
+          <BannerSign
+            position={[0, 0, 0]}
+            line1="FIRST DAM IN"
+            line2="GETS IT ALL!"
+          />
+        </group>
 
         {/* Yellow construction crane behind flat dam */}
         <group position={[3.8, 0, -2.2]}>
@@ -458,15 +460,17 @@ export const CanyonDamWorld: React.FC<CanyonDamWorldProps> = ({
           rotationY={0.12}
         />
 
-        {/* Newsboy holding "THE RED MESA HERALD: FLAT IS FOREVER!" */}
-        <LonewolfCharacter
-          position={[-0.1, 0.2, 5.1]}
-          role="newsboy"
-          expression="neutral"
-          prop="newspaper"
-          scale={frame >= B.newspapers - 4 && frame < B.april ? 1.12 : 0.92}
-          rotationY={0.04}
-        />
+        {/* Newsboy appears centered only for the newspaper headline beat */}
+        {frame >= B.newspapers - 10 && frame < B.april + 4 && (
+          <LonewolfCharacter
+            position={[0.0, 0.2, 5.1]}
+            role="newsboy"
+            expression="neutral"
+            prop="newspaper"
+            scale={1.08}
+            rotationY={0.02}
+          />
+        )}
       </group>
 
       {/* ===================================================================== */}

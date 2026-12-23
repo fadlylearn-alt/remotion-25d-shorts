@@ -45,7 +45,7 @@ export const LonewolfSubtitle: React.FC<LonewolfSubtitleProps> = ({ cues }) => {
       style={{
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: 560, // ~71% from top on 1920px height (reference sweet spot)
+        paddingBottom: 420, // Safe zone clear of TikTok/Shorts bottom UI and character faces/props
         paddingLeft: 88,
         paddingRight: 88,
         pointerEvents: "none",

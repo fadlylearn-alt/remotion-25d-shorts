@@ -36,8 +36,8 @@ function getCameraState(frame: number): CameraState {
       easing: Easing.out(Easing.cubic),
     });
     return {
-      pos: [interpolate(t, [0, 1], [-1.6, -0.5]), interpolate(t, [0, 1], [1.9, 2.3]), interpolate(t, [0, 1], [7.8, 5.4])],
-      look: [0.0, 2.1, 0.2],
+      pos: [interpolate(t, [0, 1], [-1.5, -0.45]), interpolate(t, [0, 1], [2.1, 2.5]), interpolate(t, [0, 1], [9.2, 7.2])],
+      look: [-0.2, 2.15, 0.6],
       fov: 44,
       zoneX: 0,
     };
@@ -52,12 +52,12 @@ function getCameraState(frame: number): CameraState {
     });
     return {
       pos: [
-        interpolate(t, [0, 1], [2.4, -2.1]),
-        interpolate(t, [0, 0.45, 1], [10.8, 8.2, 6.2]),
-        interpolate(t, [0, 1], [10.2, 6.6]),
+        interpolate(t, [0, 1], [2.6, -2.0]),
+        interpolate(t, [0, 0.45, 1], [11.6, 9.6, 8.2]),
+        interpolate(t, [0, 1], [13.2, 10.6]),
       ],
-      look: [0, interpolate(t, [0, 1], [2.0, 3.0]), -0.4],
-      fov: interpolate(t, [0, 1], [48, 42]),
+      look: [0, interpolate(t, [0, 1], [3.1, 4.1]), -0.4],
+      fov: interpolate(t, [0, 1], [48, 45]),
       zoneX: 0,
     };
   }
@@ -71,12 +71,12 @@ function getCameraState(frame: number): CameraState {
     });
     return {
       pos: [
-        28 + interpolate(t, [0, 1], [3.2, -0.3]),
-        interpolate(t, [0, 1], [5.8, 3.6]),
-        interpolate(t, [0, 1], [12.5, 9.2]),
+        28 + interpolate(t, [0, 1], [1.4, -0.4]),
+        interpolate(t, [0, 1], [5.4, 4.2]),
+        interpolate(t, [0, 1], [15.4, 13.8]),
       ],
-      look: [28, interpolate(t, [0, 1], [4.2, 3.5]), 0.8],
-      fov: 46,
+      look: [28, interpolate(t, [0, 1], [4.3, 4.0]), 1.4],
+      fov: 47,
       zoneX: 28,
     };
   }
@@ -99,17 +99,17 @@ function getCameraState(frame: number): CameraState {
     const sy = Math.cos(frame * 4.3) * shakeEnv * 0.85;
     return {
       pos: [
-        interpolate(tZoom, [0, 1], [0.2, 1.0]) + sx,
-        interpolate(tZoom, [0, 1], [7.0, 6.85]) + sy,
-        interpolate(tZoom, [0, 1], [5.6, 3.4]),
+        interpolate(tZoom, [0, 1], [0.1, 1.05]) + sx,
+        interpolate(tZoom, [0, 1], [7.2, 7.0]) + sy,
+        interpolate(tZoom, [0, 1], [7.4, 4.8]),
       ],
-      look: [interpolate(tZoom, [0, 1], [-0.1, 1.0]), 6.5, -0.75],
-      fov: interpolate(tZoom, [0, 1], [43, 35]),
+      look: [interpolate(tZoom, [0, 1], [-0.05, 1.05]), 6.6, -0.75],
+      fov: interpolate(tZoom, [0, 1], [44, 38]),
       zoneX: 0,
     };
   }
 
-  // Shot 5 (boss -> mayor): Boss's massive flat fortress wall tilt-up
+  // Shot 5 (boss -> mayor): Boss's massive flat fortress wall tilt-up (unobstructed!)
   if (frame < B.mayor) {
     const t = interpolate(frame, [B.boss, B.mayor], [0, 1], {
       extrapolateLeft: "clamp",
@@ -117,9 +117,9 @@ function getCameraState(frame: number): CameraState {
       easing: Easing.inOut(Easing.quad),
     });
     return {
-      pos: [28 + interpolate(t, [0, 1], [-3.2, 2.2]), interpolate(t, [0, 1], [1.9, 4.9]), 9.8],
-      look: [28, interpolate(t, [0, 1], [2.4, 3.8]), 0.3],
-      fov: 45,
+      pos: [28 + interpolate(t, [0, 1], [-1.8, 1.8]), interpolate(t, [0, 1], [2.4, 5.2]), 13.8],
+      look: [28, interpolate(t, [0, 1], [2.8, 4.2]), 0.6],
+      fov: 46,
       zoneX: 28,
     };
   }
@@ -139,7 +139,7 @@ function getCameraState(frame: number): CameraState {
     };
   }
 
-  // Shot 7 (newspapers -> april): Newsboy headline push-in
+  // Shot 7 (newspapers -> april): Newsboy headline push-in (full paper + clear subtitle)
   if (frame < B.april) {
     const t = interpolate(frame, [B.newspapers, B.april], [0, 1], {
       extrapolateLeft: "clamp",
@@ -147,9 +147,9 @@ function getCameraState(frame: number): CameraState {
       easing: Easing.out(Easing.cubic),
     });
     return {
-      pos: [28 - 0.1, 1.55, interpolate(t, [0, 1], [8.8, 7.65])],
-      look: [28 - 0.1, 1.48, 5.1],
-      fov: 40,
+      pos: [28, 1.55, interpolate(t, [0, 1], [9.8, 8.9])],
+      look: [28, 1.38, 5.1],
+      fov: 43,
       zoneX: 28,
     };
   }
@@ -162,9 +162,9 @@ function getCameraState(frame: number): CameraState {
       easing: Easing.out(Easing.quad),
     });
     return {
-      pos: [56, 2.8, interpolate(t, [0, 1], [6.4, 5.0])],
-      look: [56, 2.8, 0],
-      fov: 40,
+      pos: [56, 2.8, interpolate(t, [0, 1], [11.6, 10.2])],
+      look: [56, 2.6, 0],
+      fov: 44,
       zoneX: 56,
     };
   }
@@ -185,9 +185,9 @@ function getCameraState(frame: number): CameraState {
     const sx = Math.sin(frame * 3.8) * shakeEnv;
     const sy = Math.cos(frame * 5.1) * shakeEnv;
     return {
-      pos: [28 + interpolate(t, [0, 1], [-1.8, 1.6]) + sx, 3.3 + sy, interpolate(t, [0, 1], [9.2, 10.6])],
-      look: [28, 2.2, 0.8],
-      fov: 46,
+      pos: [28 + interpolate(t, [0, 1], [-1.4, 1.4]) + sx, 3.6 + sy, interpolate(t, [0, 1], [12.4, 13.8])],
+      look: [28, 2.5, 0.8],
+      fov: 47,
       zoneX: 28,
     };
   }
