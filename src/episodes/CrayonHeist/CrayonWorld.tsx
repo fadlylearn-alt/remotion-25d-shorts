@@ -75,7 +75,7 @@ const CAST: Record<string, CharacterAppearance> = {
     handProp: "auction_paddle",
   },
   newsboy: {
-    headgear: "classic_hood",
+    headgear: "bowler_hat",
     outfit: "work_shirt",
     primaryColor: "#4e5d6c",
     accentColor: "#e63946",
@@ -323,28 +323,28 @@ export const CrayonWorld: React.FC<CrayonWorldProps> = ({ activeZoneX }) => {
         {frame >= B.b5Start && frame < B.b6Start && (
           <>
             <Character25D
-              position={[-0.55, 0, -1.0]}
+              position={[-0.25, 0, -1.0]}
               appearance={CAST.vance}
               pose="inspecting_blueprint"
               expression={frame >= B.b5Start + 45 ? "bliss" : "side_eye"}
-              scale={1.06}
-              rotationY={0.26}
+              scale={1.0}
+              rotationY={0.22}
             />
             <Character25D
-              position={[1.75, 0, -1.4]}
+              position={[1.18, 0, -1.4]}
               appearance={CAST.sterling}
               pose="shocked_lean"
               expression="surprised"
-              scale={1.0}
-              rotationY={-0.3}
+              scale={0.94}
+              rotationY={-0.25}
               flipX
             />
             <Character25D
-              position={[-2.6, 0, -0.4]}
+              position={[-1.78, 0, -0.5]}
               appearance={CAST.bidderA}
               pose="happy_wave"
-              scale={0.95}
-              rotationY={0.35}
+              scale={0.9}
+              rotationY={0.28}
               paddleNumber="17"
             />
           </>
@@ -486,7 +486,7 @@ export const CrayonWorld: React.FC<CrayonWorldProps> = ({ activeZoneX }) => {
           />
         </mesh>
         <Character25D
-          position={[2.2, 0.9, -2.7]}
+          position={[2.2, 1.38, -2.7]}
           appearance={CAST.auctioneer}
           pose={frame >= B.b7Slam - 4 ? "working_tool" : "pointing_angry"}
           expression="surprised"
@@ -558,12 +558,23 @@ export const CrayonWorld: React.FC<CrayonWorldProps> = ({ activeZoneX }) => {
           <meshStandardMaterial color="#7d2238" roughness={0.85} />
         </mesh>
         <Character25D
-          position={[0, 0.65, 0.45]}
+          position={[-0.2, 0.65, 0.45]}
           appearance={{ ...CAST.leo, handProp: "money_bag" }}
           pose="laughing_lean"
           expression="laughing"
-          scale={1.06}
+          scale={1.04}
         />
+        {/* Golden treasure money bags resting beside Leo on the penthouse lounge! */}
+        <group position={[1.15, 0.95, 0.55]}>
+          <mesh castShadow>
+            <sphereGeometry args={[0.42, 14, 12]} />
+            <meshStandardMaterial color="#d4af37" metalness={0.45} roughness={0.45} />
+          </mesh>
+          <mesh position={[0, 0.42, 0]}>
+            <cylinderGeometry args={[0.16, 0.24, 0.24, 10]} />
+            <meshStandardMaterial color="#b89226" roughness={0.55} />
+          </mesh>
+        </group>
       </group>
     </>
   );

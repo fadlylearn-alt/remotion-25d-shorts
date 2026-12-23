@@ -92,7 +92,7 @@ function getCrayonCam(frame: number): CrayonCam {
     };
   }
 
-  // Beat 5 — Critic Twist (Perspective Dolly with VIP crowd)
+  // Beat 5 — Critic Twist (Perspective Dolly with VIP crowd safely inside 15%-85%)
   if (frame < B.b6Start) {
     const t = interpolate(frame, [B.b5Start, B.b6Start], [0, 1], {
       extrapolateLeft: "clamp",
@@ -100,9 +100,9 @@ function getCrayonCam(frame: number): CrayonCam {
       easing: Easing.inOut(Easing.quad),
     });
     return {
-      pos: [interpolate(t, [0, 1], [-4.2, -1.8]), 2.25, interpolate(t, [0, 1], [7.6, 5.4])],
-      look: [0, 2.2, -3.4],
-      fov: 47,
+      pos: [interpolate(t, [0, 1], [-2.8, -1.2]), 2.25, interpolate(t, [0, 1], [8.8, 7.2])],
+      look: [-0.2, 2.2, -3.0],
+      fov: 48,
       zoneX: 0,
     };
   }
